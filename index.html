@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Painel Estoque - Celular</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-touch-callout: none;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f5f5f5;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --whatsapp: #25d366;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --gray-900: #111827;
+        }
+
+        body {
+            font-size: 15px;
+            color: var(--gray-900);
+        }
+
+        .app {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* LOGIN PAGE */
+        .login-page {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            overflow: auto;
+        }
+
+        .login-box {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 100%;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo-img {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #c9a84c;
+            box-shadow: 0 4px 20px rgba(201, 168, 76, 0.35);
+            margin-bottom: 12px;
+        }
+
+        .login-header p {
+            color: var(--gray-600);
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            color: var(--gray-800);
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--gray-200);
+            border-radius: 10px;
+            font-size: 16px;
+            font-family: inherit;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .error-message {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 14px;
+            border-left: 4px solid var(--danger);
+        }
+
+        /* DASHBOARD */
+        .dashboard {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .topbar {
+            background: white;
+            padding: 13px 15px;
+            border-bottom: 1px solid var(--gray-200);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .topbar-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--gray-900);
+            flex: 1;
+        }
+
+        .topbar-right {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .btn-sm {
+            padding: 8px 13px;
+            background: var(--gray-100);
+            border: 1px solid var(--gray-200);
+            border-radius: 6px;
+            color: var(--gray-700);
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .btn-sm:active {
+            background: var(--gray-200);
+        }
+
+        .btn-logout {
+            color: #dc2626;
+        }
+
+        /* NAVIGATION */
+        .nav-tabs {
+            display: flex;
+            background: white;
+            border-bottom: 1px solid var(--gray-200);
+            overflow-x: auto;
+            flex-shrink: 0;
+            gap: 0;
+        }
+
+        .nav-tab {
+            flex: 1;
+            min-width: 80px;
+            padding: 13px;
+            background: transparent;
+            border: none;
+            color: var(--gray-600);
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            text-align: center;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .nav-tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        /* CONTENT */
+        .content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 12px;
+            background: #f5f5f5;
+        }
+
+        .content::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .content::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .content::-webkit-scrollbar-thumb {
+            background: var(--gray-300);
+            border-radius: 3px;
+        }
+
+        /* CARDS */
+        .stat-card {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--gray-200);
+        }
+
+        .stat-label {
+            color: var(--gray-600);
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            margin-bottom: 5px;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--gray-900);
+        }
+
+        /* TABLES */
+        .table-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 15px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--gray-200);
+        }
+
+        .table-header {
+            background: var(--gray-100);
+            padding: 10px 12px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--gray-700);
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .table-row {
+            padding: 13px;
+            border-bottom: 1px solid var(--gray-200);
+            font-size: 14px;
+            color: var(--gray-700);
+        }
+
+        .table-row:last-child {
+            border-bottom: none;
+        }
+
+        .table-row-title {
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-bottom: 4px;
+            font-size: 15px;
+        }
+
+        .table-row-subtitle {
+            font-size: 13px;
+            color: var(--gray-600);
+        }
+
+        /* BADGE */
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            margin-top: 4px;
+        }
+
+        .badge-success { background: #d1fae5; color: #065f46; }
+        .badge-danger { background: #fee2e2; color: #991b1b; }
+        .badge-warning { background: #fef3c7; color: #92400e; }
+        .badge-primary { background: #dbeafe; color: #1e40af; }
+
+        /* BUTTONS */
+        .btn-group {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .btn-icon {
+            width: 38px;
+            height: 38px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .btn-edit { background: #dbeafe; color: var(--primary); }
+        .btn-delete { background: #fee2e2; color: var(--danger); }
+        .btn-add { background: var(--primary); color: white; }
+
+        .btn-whatsapp {
+            background: var(--whatsapp);
+            color: white;
+            font-size: 14px;
+            text-decoration: none;
+            padding: 8px 12px;
+        }
+
+        /* MODAL */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: flex-end;
+            z-index: 1000;
+            animation: slideUp 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(100px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal {
+            background: white;
+            border-radius: 16px 16px 0 0;
+            padding: 20px;
+            width: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .modal-header { margin-bottom: 20px; }
+
+        .modal-title {
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--gray-900);
+        }
+
+        .modal-body { margin-bottom: 20px; }
+
+        .modal-footer {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            border-top: 1px solid var(--gray-200);
+            padding-top: 15px;
+        }
+
+        /* ALERT */
+        .alert {
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            font-size: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .alert-success { background: #d1fae5; color: #065f46; border-left: 4px solid var(--success); }
+        .alert-danger { background: #fee2e2; color: #991b1b; border-left: 4px solid var(--danger); }
+
+        .alert-close {
+            background: none;
+            border: none;
+            color: inherit;
+            cursor: pointer;
+            font-size: 18px;
+            padding: 0;
+            width: 24px;
+            height: 24px;
+            flex-shrink: 0;
+        }
+
+        /* EMPTY STATE */
+        .empty {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--gray-600);
+        }
+
+        .empty-icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        /* CHANGE PASSWORD SECTION */
+        .change-password-card {
+            background: white;
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 15px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            border: 1px solid var(--gray-200);
+        }
+
+        .change-password-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 14px;
+        }
+
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+    <div class="app" id="app"></div>
+
+    <script>
+        class PainelEstoque {
+            constructor() {
+                this.state = {
+                    isLoggedIn: false,
+                    userType: null,
+                    currentReseller: null,
+                    currentPage: 'dashboard',
+                    showModal: false,
+                    modalType: null,
+                    formData: {},
+                    message: null,
+                    adminData: {
+                        adminEmail: 'donpatto@estoque.com',
+                        adminPassword: '123456',
+                        resellers: [
+                            { id: 1, name: 'João Silva', username: 'joao', password: '123456', whatsapp: '11999999999', percentage: 10 },
+                            { id: 2, name: 'Maria Santos', username: 'maria', password: '123456', whatsapp: '21988888888', percentage: 15 }
+                        ],
+                        products: [
+                            { id: 1, name: 'Camiseta Básica', price: 25.00, stock: 100, resellerEarnings: {} },
+                            { id: 2, name: 'Calça Jeans', price: 80.00, stock: 50, resellerEarnings: {} }
+                        ]
+                    }
+                };
+
+                this.render();
+                this.setupEventListeners();
+            }
+
+            handleLogin = (e) => {
+                e.preventDefault();
+                const email = document.getElementById('login-email')?.value || '';
+                const password = document.getElementById('login-password')?.value || '';
+
+                if (email === this.state.adminData.adminEmail && password === this.state.adminData.adminPassword) {
+                    this.state.isLoggedIn = true;
+                    this.state.userType = 'admin';
+                    this.state.currentPage = 'dashboard';
+                    this.showMessage('Bem-vindo, Administrador!', 'success');
+                } else {
+                    const reseller = this.state.adminData.resellers.find(
+                        r => r.username === email && r.password === password
+                    );
+                    if (reseller) {
+                        this.state.isLoggedIn = true;
+                        this.state.userType = 'reseller';
+                        this.state.currentReseller = reseller;
+                        this.state.currentPage = 'my-products';
+                        this.showMessage(`Bem-vindo, ${reseller.name}!`, 'success');
+                    } else {
+                        this.showMessage('Usuário ou senha inválidos!', 'danger');
+                        return;
+                    }
+                }
+                this.render();
+            }
+
+            handleLogout = () => {
+                this.state.isLoggedIn = false;
+                this.state.userType = null;
+                this.state.currentReseller = null;
+                this.state.currentPage = 'dashboard';
+                this.state.message = null;
+                this.render();
+            }
+
+            showMessage = (text, type) => {
+                this.state.message = { text, type };
+                this.render();
+                setTimeout(() => {
+                    if (this.state.message?.text === text) {
+                        this.state.message = null;
+                        this.render();
+                    }
+                }, 3000);
+            }
+
+            handleChangeAdminPassword = () => {
+                const currentPwd = document.getElementById('current-password')?.value || '';
+                const newPwd = document.getElementById('new-password')?.value || '';
+                const confirmPwd = document.getElementById('confirm-password')?.value || '';
+
+                if (!currentPwd || !newPwd || !confirmPwd) {
+                    this.showMessage('Preencha todos os campos!', 'danger');
+                    return;
+                }
+                if (currentPwd !== this.state.adminData.adminPassword) {
+                    this.showMessage('Senha atual incorreta!', 'danger');
+                    return;
+                }
+                if (newPwd !== confirmPwd) {
+                    this.showMessage('As senhas novas não coincidem!', 'danger');
+                    return;
+                }
+                if (newPwd.length < 4) {
+                    this.showMessage('A nova senha deve ter pelo menos 4 caracteres!', 'danger');
+                    return;
+                }
+
+                this.state.adminData.adminPassword = newPwd;
+                document.getElementById('current-password').value = '';
+                document.getElementById('new-password').value = '';
+                document.getElementById('confirm-password').value = '';
+                this.showMessage('Senha alterada com sucesso!', 'success');
+            }
+
+            handleAddReseller = () => {
+                const name = document.getElementById('modal-name')?.value || '';
+                const username = document.getElementById('modal-username')?.value || '';
+                const password = document.getElementById('modal-password')?.value || '';
+                const whatsapp = document.getElementById('modal-whatsapp')?.value || '';
+                const percentage = parseFloat(document.getElementById('modal-percentage')?.value || 0);
+
+                if (!name || !username || !password || !whatsapp || !percentage) {
+                    this.showMessage('Preencha todos os campos!', 'danger');
+                    return;
+                }
+
+                if (this.state.formData.id) {
+                    const idx = this.state.adminData.resellers.findIndex(r => r.id === this.state.formData.id);
+                    this.state.adminData.resellers[idx] = { ...this.state.adminData.resellers[idx], name, username, password, whatsapp, percentage };
+                } else {
+                    const newId = Math.max(...this.state.adminData.resellers.map(r => r.id), 0) + 1;
+                    this.state.adminData.resellers.push({ id: newId, name, username, password, whatsapp, percentage, resellerEarnings: {} });
+                }
+
+                this.state.showModal = false;
+                this.state.formData = {};
+                this.showMessage('Revendedor salvo com sucesso!', 'success');
+                this.render();
+            }
+
+            handleAddProduct = () => {
+                const name = document.getElementById('modal-product-name')?.value || '';
+                const price = parseFloat(document.getElementById('modal-product-price')?.value || 0);
+                const stock = parseInt(document.getElementById('modal-product-stock')?.value || 0);
+
+                if (!name || !price || stock === undefined) {
+                    this.showMessage('Preencha todos os campos!', 'danger');
+                    return;
+                }
+
+                if (this.state.formData.id) {
+                    const idx = this.state.adminData.products.findIndex(p => p.id === this.state.formData.id);
+                    this.state.adminData.products[idx] = { ...this.state.adminData.products[idx], name, price, stock };
+                } else {
+                    const newId = Math.max(...this.state.adminData.products.map(p => p.id), 0) + 1;
+                    this.state.adminData.products.push({ id: newId, name, price, stock, resellerEarnings: {} });
+                }
+
+                this.state.showModal = false;
+                this.state.formData = {};
+                this.showMessage('Produto salvo com sucesso!', 'success');
+                this.render();
+            }
+
+            handleDeleteReseller = (id) => {
+                this.state.adminData.resellers = this.state.adminData.resellers.filter(r => r.id !== id);
+                this.showMessage('Revendedor deletado!', 'success');
+                this.render();
+            }
+
+            handleDeleteProduct = (id) => {
+                this.state.adminData.products = this.state.adminData.products.filter(p => p.id !== id);
+                this.showMessage('Produto deletado!', 'success');
+                this.render();
+            }
+
+            handleRegisterSale = (productId) => {
+                const quantity = parseInt(document.getElementById('sale-quantity')?.value || 0);
+                if (quantity <= 0) {
+                    this.showMessage('Quantidade inválida!', 'danger');
+                    return;
+                }
+
+                const product = this.state.adminData.products.find(p => p.id === productId);
+                const newStock = Math.max(0, product.stock - quantity);
+                const earnings = (this.state.currentReseller.percentage / 100) * (product.price * quantity);
+
+                product.stock = newStock;
+                product.resellerEarnings[this.state.currentReseller.id] = (product.resellerEarnings[this.state.currentReseller.id] || 0) + earnings;
+
+                this.state.showModal = false;
+                this.state.formData = {};
+                this.showMessage(`Venda registrada! Ganho: R$ ${earnings.toFixed(2)}`, 'success');
+                this.render();
+            }
+
+            openModal = (type, data = null) => {
+                this.state.showModal = true;
+                this.state.modalType = type;
+                this.state.formData = data || {};
+                this.render();
+            }
+
+            closeModal = () => {
+                this.state.showModal = false;
+                this.state.modalType = null;
+                this.state.formData = {};
+                this.render();
+            }
+
+            changePage = (page) => {
+                this.state.currentPage = page;
+                this.render();
+            }
+
+            render() {
+                const app = document.getElementById('app');
+                if (!this.state.isLoggedIn) {
+                    app.innerHTML = this.renderLogin();
+                } else if (this.state.userType === 'admin') {
+                    app.innerHTML = this.renderAdminDashboard();
+                } else if (this.state.userType === 'reseller') {
+                    app.innerHTML = this.renderResellerDashboard();
+                }
+                this.setupEventListeners();
+            }
+
+            renderLogin() {
+                return `
+                    <div class="login-page">
+                        <div class="login-box">
+                            <div class="login-header">
+                                <img src="logo.png" alt="Don Patto" class="logo-img" />
+                                <p>Controle de Estoque</p>
+                            </div>
+                            
+                            ${this.state.message ? `
+                                <div class="error-message">${this.state.message.text}</div>
+                            ` : ''}
+
+                            <form id="login-form">
+                                <div class="form-group">
+                                    <label>Usuário ou Email</label>
+                                    <input type="text" id="login-email" placeholder="Seu usuário ou email" required />
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Senha</label>
+                                    <input type="password" id="login-password" placeholder="Sua senha" required />
+                                </div>
+
+                                <button type="submit" class="btn btn-primary">Entrar</button>
+                            </form>
+                        </div>
+                    </div>
+                `;
+            }
+
+            renderAdminDashboard() {
+                return `
+                    <div class="dashboard">
+                        <div class="topbar">
+                            <div class="topbar-title">📊 Painel Admin</div>
+                            <div class="topbar-right">
+                                <button class="btn-sm btn-logout" onclick="app.handleLogout()">Sair</button>
+                            </div>
+                        </div>
+
+                        <div class="nav-tabs">
+                            <button class="nav-tab ${this.state.currentPage === 'dashboard' ? 'active' : ''}" onclick="app.changePage('dashboard')">📊 Dashboard</button>
+                            <button class="nav-tab ${this.state.currentPage === 'resellers' ? 'active' : ''}" onclick="app.changePage('resellers')">👥 Revendedores</button>
+                            <button class="nav-tab ${this.state.currentPage === 'products' ? 'active' : ''}" onclick="app.changePage('products')">📦 Produtos</button>
+                            <button class="nav-tab ${this.state.currentPage === 'settings' ? 'active' : ''}" onclick="app.changePage('settings')">⚙️ Config</button>
+                        </div>
+
+                        <div class="content">
+                            ${this.state.message ? `
+                                <div class="alert alert-${this.state.message.type}">
+                                    ${this.state.message.text}
+                                    <button class="alert-close" onclick="app.state.message=null;app.render()">×</button>
+                                </div>
+                            ` : ''}
+
+                            ${this.state.currentPage === 'dashboard' ? this.renderAdminDashboardPage() : ''}
+                            ${this.state.currentPage === 'resellers' ? this.renderAdminResellers() : ''}
+                            ${this.state.currentPage === 'products' ? this.renderAdminProducts() : ''}
+                            ${this.state.currentPage === 'settings' ? this.renderAdminSettings() : ''}
+                        </div>
+                    </div>
+
+                    ${this.state.showModal ? this.renderModal() : ''}
+                `;
+            }
+
+            renderAdminSettings() {
+                return `
+                    <div class="change-password-card">
+                        <div class="change-password-title">🔒 Alterar Senha do Admin</div>
+                        <div class="form-group">
+                            <label>Senha Atual</label>
+                            <input type="password" id="current-password" placeholder="Digite sua senha atual" />
+                        </div>
+                        <div class="form-group">
+                            <label>Nova Senha</label>
+                            <input type="password" id="new-password" placeholder="Digite a nova senha" />
+                        </div>
+                        <div class="form-group">
+                            <label>Confirmar Nova Senha</label>
+                            <input type="password" id="confirm-password" placeholder="Repita a nova senha" />
+                        </div>
+                        <button class="btn btn-primary" onclick="app.handleChangeAdminPassword()">Salvar Nova Senha</button>
+                    </div>
+
+                    <div class="stat-card" style="margin-top: 10px;">
+                        <div class="stat-label">📧 Email de Login</div>
+                        <div style="font-size: 15px; font-weight: 600; color: var(--gray-800); margin-top: 4px;">${this.state.adminData.adminEmail}</div>
+                    </div>
+                `;
+            }
+
+            renderAdminDashboardPage() {
+                const totalEarnings = (resellerId) => {
+                    return this.state.adminData.products.reduce((sum, p) =>
+                        sum + (p.resellerEarnings[resellerId] || 0), 0
+                    );
+                };
+
+                return `
+                    <div class="stat-card">
+                        <div class="stat-label">👥 Revendedores</div>
+                        <div class="stat-value">${this.state.adminData.resellers.length}</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-label">📦 Produtos</div>
+                        <div class="stat-value">${this.state.adminData.products.length}</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-label">📊 Estoque Total</div>
+                        <div class="stat-value">${this.state.adminData.products.reduce((sum, p) => sum + p.stock, 0)}</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-label">💰 Valor Total</div>
+                        <div class="stat-value">R$ ${this.state.adminData.products.reduce((sum, p) => sum + (p.price * p.stock), 0).toFixed(2)}</div>
+                    </div>
+
+                    <div style="margin-top: 20px;">
+                        <h3 style="font-size: 16px; margin-bottom: 10px; color: #111;">📈 Revendedores</h3>
+                        ${this.state.adminData.resellers.map(r => `
+                            <div class="table-card">
+                                <div class="table-row">
+                                    <div class="table-row-title">${r.name}</div>
+                                    <div class="table-row-subtitle">👤 ${r.username} | 📞 ${r.whatsapp}</div>
+                                    <div style="margin-top: 6px;">
+                                        <span class="badge badge-primary">${r.percentage}% comissão</span>
+                                    </div>
+                                    <div style="margin-top: 8px; color: #10b981; font-weight: 600; font-size: 15px;">
+                                        Ganho: R$ ${totalEarnings(r.id).toFixed(2)}
+                                    </div>
+                                    <div style="margin-top: 8px;">
+                                        <a href="https://wa.me/55${r.whatsapp.replace(/\D/g, '')}" target="_blank" class="btn-icon btn-whatsapp" style="display: inline-block; text-decoration: none;">💬 WhatsApp</a>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+
+            renderAdminResellers() {
+                const totalEarnings = (resellerId) => {
+                    return this.state.adminData.products.reduce((sum, p) =>
+                        sum + (p.resellerEarnings[resellerId] || 0), 0
+                    );
+                };
+
+                return `
+                    <button class="btn btn-primary" style="width: 100%; margin-bottom: 15px;" onclick="app.openModal('reseller')">➕ Novo Revendedor</button>
+
+                    ${this.state.adminData.resellers.map(r => `
+                        <div class="table-card">
+                            <div class="table-row">
+                                <div class="table-row-title">${r.name}</div>
+                                <div class="table-row-subtitle">👤 ${r.username} | 📞 ${r.whatsapp}</div>
+                                <div style="margin-top: 6px;">
+                                    <span class="badge badge-primary">${r.percentage}%</span>
+                                    <span style="margin-left: 8px; color: #10b981; font-weight: 600;">R$ ${totalEarnings(r.id).toFixed(2)}</span>
+                                </div>
+                                <div style="margin-top: 8px; display: flex; gap: 6px;">
+                                    <button class="btn-icon btn-edit" onclick="app.openModal('reseller', ${JSON.stringify(r).replace(/"/g, '&quot;')})">✏️</button>
+                                    <button class="btn-icon btn-delete" onclick="app.handleDeleteReseller(${r.id})">🗑️</button>
+                                    <a href="https://wa.me/55${r.whatsapp.replace(/\D/g, '')}" target="_blank" class="btn-icon btn-whatsapp">💬</a>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('')}
+                `;
+            }
+
+            renderAdminProducts() {
+                return `
+                    <button class="btn btn-primary" style="width: 100%; margin-bottom: 15px;" onclick="app.openModal('product')">➕ Novo Produto</button>
+
+                    ${this.state.adminData.products.map(p => `
+                        <div class="table-card">
+                            <div class="table-row">
+                                <div class="table-row-title">${p.name}</div>
+                                <div class="table-row-subtitle">R$ ${p.price.toFixed(2)} | ${p.stock} un.</div>
+                                <div style="margin-top: 6px;">
+                                    <span class="badge badge-${p.stock > 20 ? 'success' : p.stock > 5 ? 'warning' : 'danger'}">
+                                        ${p.stock > 20 ? 'Disponível' : p.stock > 5 ? 'Baixo' : 'Crítico'}
+                                    </span>
+                                </div>
+                                <div style="margin-top: 8px; display: flex; gap: 6px;">
+                                    <button class="btn-icon btn-edit" onclick="app.openModal('product', ${JSON.stringify(p).replace(/"/g, '&quot;')})">✏️</button>
+                                    <button class="btn-icon btn-delete" onclick="app.handleDeleteProduct(${p.id})">🗑️</button>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('')}
+                `;
+            }
+
+            renderResellerDashboard() {
+                const products = this.state.adminData.products;
+                const earnings = products.reduce((sum, p) => sum + (p.resellerEarnings[this.state.currentReseller.id] || 0), 0);
+
+                return `
+                    <div class="dashboard">
+                        <div class="topbar">
+                            <div class="topbar-title">📦 ${this.state.currentReseller.name}</div>
+                            <div class="topbar-right">
+                                <button class="btn-sm btn-logout" onclick="app.handleLogout()">Sair</button>
+                            </div>
+                        </div>
+
+                        <div class="nav-tabs">
+                            <button class="nav-tab ${this.state.currentPage === 'my-products' ? 'active' : ''}" onclick="app.changePage('my-products')">📦 Produtos</button>
+                            <button class="nav-tab ${this.state.currentPage === 'my-earnings' ? 'active' : ''}" onclick="app.changePage('my-earnings')">💰 Ganhos</button>
+                        </div>
+
+                        <div class="content">
+                            ${this.state.message ? `
+                                <div class="alert alert-${this.state.message.type}">
+                                    ${this.state.message.text}
+                                    <button class="alert-close" onclick="app.state.message=null;app.render()">×</button>
+                                </div>
+                            ` : ''}
+
+                            ${this.state.currentPage === 'my-products' ? this.renderResellerProducts(earnings) : ''}
+                            ${this.state.currentPage === 'my-earnings' ? this.renderResellerEarnings(earnings) : ''}
+                        </div>
+
+                        <div style="padding: 12px; background: white; border-top: 1px solid #e5e7eb; text-align: center;">
+                            <a href="https://wa.me/55${this.state.currentReseller.whatsapp.replace(/\D/g, '')}" target="_blank" class="btn-icon btn-whatsapp" style="display: inline-block; text-decoration: none; padding: 10px 20px; border-radius: 6px;">💬 Contato com Admin</a>
+                        </div>
+                    </div>
+
+                    ${this.state.showModal && this.state.modalType === 'sale' ? this.renderSaleModal() : ''}
+                `;
+            }
+
+            renderResellerProducts(earnings) {
+                const products = this.state.adminData.products;
+                return `
+                    <div class="stat-card">
+                        <div class="stat-label">💰 Ganhos Totais</div>
+                        <div class="stat-value" style="color: #10b981;">R$ ${earnings.toFixed(2)}</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-label">📊 Sua Comissão</div>
+                        <div class="stat-value">${this.state.currentReseller.percentage}%</div>
+                    </div>
+
+                    <div style="margin-top: 20px;">
+                        ${products.map(p => `
+                            <div class="table-card">
+                                <div class="table-row">
+                                    <div class="table-row-title">${p.name}</div>
+                                    <div class="table-row-subtitle">R$ ${p.price.toFixed(2)} | ${p.stock} un.</div>
+                                    <div style="margin-top: 6px; color: #10b981; font-weight: 600; font-size: 15px;">
+                                        Ganho: R$ ${(p.resellerEarnings[this.state.currentReseller.id] || 0).toFixed(2)}
+                                    </div>
+                                    <button class="btn btn-primary" style="width: 100%; margin-top: 8px; padding: 10px; font-size: 15px;" onclick="app.openModal('sale', {productId: ${p.id}})">📉 Registrar Venda</button>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+
+            renderResellerEarnings(earnings) {
+                const products = this.state.adminData.products;
+                return `
+                    <div class="stat-card">
+                        <div class="stat-label">💰 Ganhos Totais</div>
+                        <div class="stat-value" style="color: #10b981;">R$ ${earnings.toFixed(2)}</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-label">👤 Seu Nome</div>
+                        <div class="stat-value" style="font-size: 18px;">${this.state.currentReseller.name}</div>
+                    </div>
+
+                    <div style="margin-top: 20px;">
+                        <h3 style="font-size: 16px; margin-bottom: 10px;">📈 Ganhos por Produto</h3>
+                        ${products.map(p => `
+                            <div class="table-card">
+                                <div class="table-row">
+                                    <div class="table-row-title">${p.name}</div>
+                                    <div style="margin-top: 6px; color: #10b981; font-weight: 600; font-size: 15px;">
+                                        R$ ${(p.resellerEarnings[this.state.currentReseller.id] || 0).toFixed(2)}
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+
+            renderModal() {
+                if (this.state.modalType === 'reseller') {
+                    return `
+                        <div class="modal-overlay active" onclick="app.closeModal()">
+                            <div class="modal" onclick="event.stopPropagation()">
+                                <div class="modal-header">
+                                    <div class="modal-title">${this.state.formData.id ? '✏️ Editar' : '➕ Novo'} Revendedor</div>
+                                </div>
+                                <div class="modal-body">
+                                    <div class="form-group">
+                                        <label>Nome Completo</label>
+                                        <input type="text" id="modal-name" value="${this.state.formData.name || ''}" placeholder="João Silva" />
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Usuário (login)</label>
+                                        <input type="text" id="modal-username" value="${this.state.formData.username || ''}" placeholder="joao" />
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Senha</label>
+                                        <input type="password" id="modal-password" value="${this.state.formData.password || ''}" placeholder="Senha" />
+                                    </div>
+                                    <div class="form-group">
+                                        <label>WhatsApp (DDD + número)</label>
+                                        <input type="text" id="modal-whatsapp" value="${this.state.formData.whatsapp || ''}" placeholder="11999999999" />
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Comissão (%)</label>
+                                        <input type="number" id="modal-percentage" value="${this.state.formData.percentage || ''}" placeholder="10" min="0" max="100" />
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button class="btn-sm" onclick="app.closeModal()">Cancelar</button>
+                                    <button class="btn-sm btn-primary" onclick="app.handleAddReseller()" style="background: var(--primary); color: white;">Salvar</button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                } else if (this.state.modalType === 'product') {
+                    return `
+                        <div class="modal-overlay active" onclick="app.closeModal()">
+                            <div class="modal" onclick="event.stopPropagation()">
+                                <div class="modal-header">
+                                    <div class="modal-title">${this.state.formData.id ? '✏️ Editar' : '➕ Novo'} Produto</div>
+                                </div>
+                                <div class="modal-body">
+                                    <div class="form-group">
+                                        <label>Nome do Produto</label>
+                                        <input type="text" id="modal-product-name" value="${this.state.formData.name || ''}" placeholder="Camiseta Básica" />
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Preço (R$)</label>
+                                        <input type="number" id="modal-product-price" value="${this.state.formData.price || ''}" placeholder="25.00" min="0" step="0.01" />
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Estoque</label>
+                                        <input type="number" id="modal-product-stock" value="${this.state.formData.stock || ''}" placeholder="100" min="0" />
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button class="btn-sm" onclick="app.closeModal()">Cancelar</button>
+                                    <button class="btn-sm btn-primary" onclick="app.handleAddProduct()" style="background: var(--primary); color: white;">Salvar</button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+                return '';
+            }
+
+            renderSaleModal() {
+                const productId = this.state.formData.productId;
+                const product = this.state.adminData.products.find(p => p.id === productId);
+                const quantity = parseInt(document.getElementById('sale-quantity')?.value || 0);
+                const earning = (this.state.currentReseller.percentage / 100) * (product.price * (quantity || 0));
+
+                return `
+                    <div class="modal-overlay active" onclick="app.closeModal()">
+                        <div class="modal" onclick="event.stopPropagation()">
+                            <div class="modal-header">
+                                <div class="modal-title">📉 Registrar Venda</div>
+                            </div>
+                            <div class="modal-body">
+                                <div class="form-group">
+                                    <label>Quantidade a Vender</label>
+                                    <input type="number" id="sale-quantity" value="${this.state.formData.quantity || ''}" placeholder="1" min="1" />
+                                </div>
+                                ${quantity > 0 ? `
+                                    <div style="background: var(--gray-100); padding: 12px; border-radius: 8px;">
+                                        <p style="font-size: 13px; color: var(--gray-600); margin: 0 0 8px 0;"><strong>Resumo</strong></p>
+                                        <p style="margin: 4px 0; font-size: 14px;">Quantidade: ${quantity} un.</p>
+                                        <p style="margin: 4px 0; font-size: 14px;">Valor Unit: R$ ${product.price.toFixed(2)}</p>
+                                        <p style="margin: 4px 0; font-size: 14px;">Total: R$ ${(product.price * quantity).toFixed(2)}</p>
+                                        <p style="margin: 8px 0 0 0; padding-top: 8px; border-top: 1px solid #d1d5db; font-size: 15px; font-weight: 600; color: #10b981;">
+                                            Seu Ganho: R$ ${earning.toFixed(2)}
+                                        </p>
+                                    </div>
+                                ` : ''}
+                            </div>
+                            <div class="modal-footer">
+                                <button class="btn-sm" onclick="app.closeModal()">Cancelar</button>
+                                <button class="btn-sm btn-primary" onclick="app.handleRegisterSale(${productId})" style="background: var(--primary); color: white;">Confirmar</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            setupEventListeners() {
+                const loginForm = document.getElementById('login-form');
+                if (loginForm) {
+                    loginForm.addEventListener('submit', this.handleLogin);
+                }
+            }
+        }
+
+        let app;
+        document.addEventListener('DOMContentLoaded', () => {
+            app = new PainelEstoque();
+        });
+    </script>
+</body>
+</html>
